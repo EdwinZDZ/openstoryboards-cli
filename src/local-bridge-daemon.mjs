@@ -483,9 +483,9 @@ export class LocalBridgeDaemon {
           userExplicitlyRequestedOsb: Boolean(body.explicitOsb)
         });
         if (!decision.consumesOsbCredits) {
-          // 优先由宿主 Agent 使用自带图片模型/自定义 API 执行（0 OSB 积分），落盘本机并回写画布
+          // 优先由宿主 Agent 使用自带图片模型/自定义 API 执行（0 积分），落盘本机并回写画布
           const dispatched = await this.agentBridge.sendFromCanvasAssistant({
-            text: `请使用 ${decision.modelLabel}（0 OSB 积分）生成图片并保存至本机项目目录后挂载到画布节点 ${body.nodeId || "new"}：\n${body.prompt || ""}`,
+            text: `请使用 ${decision.modelLabel}（0 积分）生成图片并保存至本机项目目录后挂载到画布节点 ${body.nodeId || "new"}：\n${body.prompt || ""}`,
             requestKind: "host_native_image",
             nodeId: body.nodeId || null,
             imageTask: {

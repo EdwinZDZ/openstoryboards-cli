@@ -46,7 +46,7 @@ test("LocalWorkspace 完整支持本机剧本 CAS 写入、素材落盘挂载画
     fileName: "linlan.png",
     category: "characters",
     entityName: "林岚",
-    modelLabel: "GPT Image 2.6 (Codex)",
+    modelLabel: "Codex Image Series (Codex)",
     billingSource: "host_native",
     creditsCharged: 0
   });
@@ -86,27 +86,27 @@ test("LocalWorkspace 完整支持本机剧本 CAS 写入、素材落盘挂载画
   assert.equal(pulled.mediaPulled, 1);
 });
 
-test("HostModelWatcher 实时监听 Codex / Pi 模型并原样透传 OSB 目录外模型名（如 Minimax）", async () => {
+test("HostModelWatcher 实时监听 Codex / Pi 模型并原样透传 OpenStoryboards 目录外任意模型名", async () => {
   const fakeHome = await makeTempDir("osb-home-");
   const fakeCfg = await makeTempDir("osb-cfg-");
   await fsp.mkdir(path.join(fakeHome, ".codex"), { recursive: true });
-  await fsp.writeFile(path.join(fakeHome, ".codex", "config.toml"), 'model = "GPT 6.2 sol"\n', "utf8");
+  await fsp.writeFile(path.join(fakeHome, ".codex", "config.toml"), 'model = "custom-codex-model"\n', "utf8");
 
   const snap1 = await detectHostModelSnapshot({ hostAgent: "codex", homeDir: fakeHome, configDir: fakeCfg, env: {} });
-  assert.equal(snap1.model, "GPT 6.2 sol");
+  assert.equal(snap1.model, "custom-codex-model");
   assert.equal(snap1.hasNativeImageModel, true);
-  assert.equal(snap1.nativeImageModelLabel, "GPT Image 2.6");
+  assert.equal(snap1.nativeImageModelLabel, "Codex Image Series");
 
-  // 中途切换为 OSB 未收录的模型 Minimax，watcher 实时触发事件
+  // 中途切换为任意未内置自定义模型，watcher 实时触发事件
   const watcher = new HostModelWatcher({ hostAgent: "codex", homeDir: fakeHome, configDir: fakeCfg, pollIntervalMs: 5000 });
   await watcher.start();
   let observed = null;
   watcher.on("changed", (next) => {
     observed = next;
   });
-  await watcher.setOverride({ hostAgent: "codex", model: "Minimax" });
+  await watcher.setOverride({ hostAgent: "codex", model: "unlisted-custom-llm" });
   watcher.stop();
-  assert.equal(observed?.model, "Minimax");
+  assert.equal(observed?.model, "unlisted-custom-llm");
 
   // Pi 自定义 API 探测
   await fsp.mkdir(path.join(fakeHome, ".pi", "agent"), { recursive: true });
@@ -120,36 +120,36 @@ test("HostModelWatcher 实时监听 Codex / Pi 模型并原样透传 OSB 目录�
   assert.equal(piSnap.nativeImageModelLabel, "My Local Flux Image");
 });
 
-test("resolveImageRouting 严格落实宿主 0 积分原生生图优先与手动 OSB 模型覆盖", () => {
-  // Codex 默认走内置 GPT Image 2.6（0 积分）
+test("resolveImageRouting 严格落实宿主 0 积分原生生图优先与手动托管模型覆盖", () => {
+  // Codex 默认走自带 Image 系列（0 积分）
   const codexDefault = resolveImageRouting({
-    hostSnapshot: { hostAgent: "codex", hostDisplayName: "Codex", hasNativeImageModel: true, nativeImageModelLabel: "GPT Image 2.6" }
+    hostSnapshot: { hostAgent: "codex", hostDisplayName: "Codex", hasNativeImageModel: true, nativeImageModelLabel: "Codex Image Series" }
   });
   assert.equal(codexDefault.consumesOsbCredits, false);
   assert.equal(codexDefault.route, "host-native");
 
-  // Codex 手动选 OSB 模型则消耗 OSB 积分
+  // Codex 手动选托管模型则消耗积分
   const codexOsb = resolveImageRouting({
-    hostSnapshot: { hostAgent: "codex", hostDisplayName: "Codex", hasNativeImageModel: true, nativeImageModelLabel: "GPT Image 2.6" },
+    hostSnapshot: { hostAgent: "codex", hostDisplayName: "Codex", hasNativeImageModel: true, nativeImageModelLabel: "Codex Image Series" },
     requestedModel: "osb-flux-3"
   });
   assert.equal(codexOsb.consumesOsbCredits, true);
   assert.equal(codexOsb.route, "osb-cloud");
 
-  // Antigravity 默认走内置 Nano Banana（0 积分）
+  // Antigravity 默认走自带 Nano Banana 系列（0 积分）
   const agyDefault = resolveImageRouting({
-    hostSnapshot: { hostAgent: "antigravity", hostDisplayName: "Antigravity", hasNativeImageModel: true, nativeImageModelLabel: "Nano Banana" }
+    hostSnapshot: { hostAgent: "antigravity", hostDisplayName: "Antigravity", hasNativeImageModel: true, nativeImageModelLabel: "Nano Banana Series" }
   });
   assert.equal(agyDefault.consumesOsbCredits, false);
-  assert.equal(agyDefault.nativeModelName, "Nano Banana");
+  assert.equal(agyDefault.nativeModelName, "Nano Banana Series");
 
   // 豆包工作 / Trae 默认 0 积分
-  const traeDefault = resolveImageRouting({
-    hostSnapshot: { hostAgent: "trae", hostDisplayName: "Trae", hasNativeImageModel: true, nativeImageModelLabel: "Trae Built-in Image" }
+  const doubaoDefault = resolveImageRouting({
+    hostSnapshot: { hostAgent: "doubao", hostDisplayName: "豆包工作", hasNativeImageModel: true, nativeImageModelLabel: "Seedream Series" }
   });
-  assert.equal(traeDefault.consumesOsbCredits, false);
+  assert.equal(doubaoDefault.consumesOsbCredits, false);
 
-  // Claude Code 无内置生图，自动回退 OSB 托管模型
+  // Claude Code 无内置生图，自动回退 OpenStoryboards 托管模型
   const claudeDefault = resolveImageRouting({
     hostSnapshot: { hostAgent: "claude-code", hostDisplayName: "Claude Code", hasNativeImageModel: false, nativeImageModelLabel: null }
   });
@@ -186,7 +186,7 @@ test("LocalBridgeDaemon HTTP + 配对令牌 + 双向创作助手收件箱 + MCP 
     const health = await (await fetch(`${info.bridgeUrl}/health`)).json();
     assert.equal(health.ok, true);
     assert.equal(health.hostAgent, "antigravity");
-    assert.equal(health.nativeImageModelLabel, "Nano Banana");
+    assert.equal(health.nativeImageModelLabel, "Nano Banana Series");
 
     // 2. 一次性配对令牌换取会话令牌
     const pairRes = await (

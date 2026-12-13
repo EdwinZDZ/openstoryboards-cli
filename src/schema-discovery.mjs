@@ -70,7 +70,7 @@ export const PUBLIC_TOOL_CATALOG = Object.freeze([
         category: { type: "string", enum: ["characters", "scenes", "props", "shots", "videos", "audio"] },
         entityName: { type: "string" },
         prompt: { type: "string" },
-        modelLabel: { type: "string", description: "例如 GPT Image 2.6 (Codex) 或 Nano Banana (Antigravity)" },
+        modelLabel: { type: "string", description: "例如 Codex Image Series、Nano Banana Series 或 Seedream Series" },
         billingSource: { type: "string", enum: ["host_native", "user_custom_api", "osb_credits"] },
         nodeId: { type: "string" }
       },
@@ -80,7 +80,7 @@ export const PUBLIC_TOOL_CATALOG = Object.freeze([
   {
     name: "osb_media_route",
     category: "media",
-    summary: "判定本次生图应走宿主自带（0 OSB 积分）还是 OpenStoryboards 托管模型（消耗 OSB 积分）。",
+    summary: "判定本次生图应走宿主自带（0 积分）还是 OpenStoryboards 托管模型（按需计费）。",
     inputSchema: {
       type: "object",
       properties: {
@@ -93,13 +93,13 @@ export const PUBLIC_TOOL_CATALOG = Object.freeze([
   {
     name: "osb_host_sync_model",
     category: "host",
-    summary: "向画布与全部像素小机器人实时同步当前宿主 Agent 与模型名（支持 OSB 未收录的任意模型如 Minimax）。",
+    summary: "向画布与全部像素小机器人实时同步当前宿主 Agent 与模型名（支持任意未内置或自定义模型）。",
     inputSchema: {
       type: "object",
       required: ["model"],
       properties: {
         hostAgent: { type: "string" },
-        model: { type: "string", description: "当前主模型展示名，如 GPT 6.2 sol、Minimax" },
+        model: { type: "string", description: "当前主模型展示名（原样透传同步至画布）" },
         nativeImageModel: { type: "string" }
       },
       additionalProperties: false

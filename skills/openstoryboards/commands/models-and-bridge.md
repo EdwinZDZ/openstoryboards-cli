@@ -1,13 +1,13 @@
-# BYO 模型同步与创作助手双向直通
+# 模型实时同步与创作助手双向直通
 
 ## 实时同步宿主模型到画布与全部小机器人
 
 ```bash
 osb session model --json
-osb session sync --host codex --model "GPT 6.2 sol" --json
-# 切换至 OSB 目录外模型同样原样同步显示：
-osb session sync --host codex --model "Minimax" --json
+osb session sync --host codex --model "<当前模型名>" --json
 ```
+
+无论你在宿主中切换到哪款模型（包括 OpenStoryboards 未内置的模型），都会原样实时同步到画布与所有像素小机器人。
 
 ## 通过 stdio MCP 接入创作助手双向直通
 

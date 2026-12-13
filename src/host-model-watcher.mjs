@@ -1,6 +1,6 @@
 /* BYO 宿主模型实时镜像监听器：
  * - 实时监测 Codex / Claude Code / Pi / Antigravity / WorkBuddy / Trae / 豆包工作等宿主当前选用的主模型
- * - 支持中途切模型毫秒级推送，原样透传 OSB 目录外模型名（如 Minimax、自定义本地/私有 API 模型）
+ * - 支持中途切模型毫秒级推送，原样透传 OpenStoryboards 目录外模型名（如自定义、本地或第三方模型）
  * - 同时探测 Pi 自定义 API 配置与宿主原生图片模型能力 */
 import { EventEmitter } from "node:events";
 import fs from "node:fs";

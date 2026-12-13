@@ -1,6 +1,6 @@
 {
-  "contractVersion": "2026-12-13.2",
-  "latestCliVersion": "1.1.0",
+  "contractVersion": "2026-12-13.3",
+  "latestCliVersion": "1.1.1",
   "minSupportedVersion": "1.0.0",
   "urls": {
     "landing": "https://openstoryboards.com/cli",
@@ -575,9 +575,9 @@
       "id": "media.image",
       "domain": "media",
       "title": "调用 OpenStoryboards 托管生图",
-      "titleEn": "Generate Image (OSB Hosted)",
+      "titleEn": "Generate Image (OpenStoryboards Hosted)",
       "description": "按需调用 OpenStoryboards 托管图片模型或固定画布工具（如角色四视图、九宫格、扩图）；宿主具备 0 积分原生生图时仅在用户明确指定时调用。",
-      "descriptionEn": "Invoke OSB hosted image generation or specialized studio tools when explicitly requested or when host lacks native image generation.",
+      "descriptionEn": "Invoke OpenStoryboards hosted image generation or specialized studio tools when explicitly requested or when host lacks native image generation.",
       "method": "POST",
       "endpoint": "/api/cli/media/image",
       "consumesOsbCredits": true,
@@ -613,7 +613,7 @@
       "id": "media.video",
       "domain": "media",
       "title": "调用 OpenStoryboards 托管生视频",
-      "titleEn": "Generate Video (OSB Hosted)",
+      "titleEn": "Generate Video (OpenStoryboards Hosted)",
       "description": "基于分镜提示词与参考图生成视频镜头并返回可下载到本地硬盘的媒体资产。",
       "descriptionEn": "Generate video clips from storyboard prompts and reference frames, ready to download onto local disk.",
       "method": "POST",
@@ -648,7 +648,7 @@
       "id": "media.audio",
       "domain": "media",
       "title": "调用 OpenStoryboards 配音与音频生成",
-      "titleEn": "Generate Voice & Audio (OSB Hosted)",
+      "titleEn": "Generate Voice & Audio (OpenStoryboards Hosted)",
       "description": "为角色对白或场景氛围生成高质量音频资产并挂载画布。",
       "descriptionEn": "Generate character voice or ambient audio assets and attach them to the canvas.",
       "method": "POST",
@@ -672,6 +672,12 @@
     }
   ],
   "changelog": [
+    {
+      "version": "1.1.1",
+      "date": "2026-12-13",
+      "summaryZh": "新增一句话接入命令 `osb init`（自动完成授权、技能同步与本机活画布初始化），按系列模型自动路由宿主生图（Codex Image 系列、Antigravity Nano Banana 系列、豆包工作 Seedream 系列与 Pi 自配 API），并全面统一全称品牌文案。",
+      "summaryEn": "Added one-step `osb init` onboarding (auth, dynamic skill sync, and live canvas bootstrap), series-level host image routing (Codex Image series, Antigravity Nano Banana series, Doubao Seedream series, and Pi custom APIs), and unified OpenStoryboards brand copy."
+    },
     {
       "version": "1.1.0",
       "date": "2026-12-13",

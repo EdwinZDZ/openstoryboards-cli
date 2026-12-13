@@ -61,18 +61,20 @@ function helpText() {
   osb <command> [subcommand] [options]
 
 核心命令组：
+  init [--host <agent>]      一键安装配套 Skill、同步动态能力清单并完成浏览器回环登录
   login / logout             浏览器回环 PKCE 授权与吊销（凭据存本机 0600 文件）
-  account / credits          查看已登录账户、Token 列表与 OSB 积分余额
+  account / credits          查看已登录账户、Token 列表与 OpenStoryboards 积分余额
   studio [dir]               启动本机活画布桥 (127.0.0.1:${DEFAULT_BRIDGE_PORT}) 并打开浏览器实时画布
   project init|list|pull|open 本地项目初始化、查看云端项目、拉取线上项目到本地续写
   script list|read|write     读写本机 scripts/ 剧本与分镜（自带 CAS 版本历史）
   assets list|register       查看或将宿主/本机生成素材登记入 assets/ 与活画布
-  image route|generate|models 智能生图路由（宿主自带 0 积分优先，手动/点名可走 OSB 托管模型）
+  image route|generate|models 智能生图路由（宿主自带 0 积分优先，手动指定可走托管模型）
   canvas get|apply           查看或应用画布动作（同步 60fps 像素机器人）
-  session model|sync         查询或实时同步宿主模型名（支持任意未收录模型如 Minimax）
-  chat watch|reply           监听或回复来自浏览器 OSB 创作助手的消息（零切窗双向直通）
+  session model|sync         查询或实时同步宿主模型名（支持任意自定义与未内置模型）
+  chat watch|reply           监听或回复来自浏览器 OpenStoryboards 创作助手的消息（零切窗直通）
   mcp serve                  启动标准 stdio MCP Server
-  skill path|install         查看或向 Codex / Claude Code / Antigravity 等一键安装配套 Skill
+  skill path|install|update  查看、安装或同步最新动态能力 Skill
+  update                     检查更新并同步最新公开能力清单
   tools list|describe|schema 渐进式工具 Schema 发现（严格上下文预算）
 
 通用选项：
@@ -101,9 +103,35 @@ export async function runCli(argv = process.argv.slice(2)) {
       return EXIT_CODES.OK;
     }
 
-    if (cmd === "install") {
-      const installed = await installBundledSkills({ host: String(flags.host || "all") });
-      printOut({ version: CLI_VERSION, ...installed }, { json });
+    if (cmd === "init" || cmd === "install") {
+      const targetHost = String(flags.host || "all");
+      const installed = await installBundledSkills({ host: targetHost });
+      const { manifest } = await fetchRemoteManifest({ origin, force: false });
+      const synced = manifest ? await syncDynamicSkillAppendix({ manifest, host: targetHost }) : { updated: [], skipped: true };
+      const existingCreds = await readCredentials();
+      let loginResult = null;
+      if (cmd === "init" && !existingCreds?.token && !flags["skip-login"]) {
+        loginResult = await loginViaLoopback({
+          origin,
+          hostAgent,
+          deviceLabel: String(flags.device || os.hostname()),
+          openBrowser: flags["no-open"] ? false : true,
+          onAuthorizeUrl: (url) => {
+            process.stderr.write(`请在浏览器中确认 OpenStoryboards CLI 授权：\n${url}\n`);
+          }
+        });
+      }
+      printOut(
+        {
+          version: CLI_VERSION,
+          hostAgent,
+          ...installed,
+          dynamicSync: synced,
+          authenticated: Boolean(existingCreds?.token || loginResult?.authenticated),
+          nextStep: "运行 `osb studio` 打开本机实时画布，或运行 `osb project pull <projectId>` 拉取云端项目继续创作。"
+        },
+        { json }
+      );
       return EXIT_CODES.OK;
     }
 

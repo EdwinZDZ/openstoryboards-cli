@@ -18,15 +18,15 @@ Most creative AI agents stop at outputting raw text prompts into a chat terminal
 2. **Seamless Cloud Project Continuation**
    - Started a series or commercial on `openstoryboards.com`? Run `osb pull <projectId>` to sync scripts, storyboard units, and assets onto your local drive and keep producing seamlessly with your own Agent.
 3. **Bring Your Own Subscription — Live Model Mirroring**
-   - Connected via Codex using `GPT 6.2 sol`? OpenStoryboards Creative Assistant and **every canvas pixel sub-agent** mirror `GPT 6.2 sol` live. Switch models mid-session — even to custom or unlisted models like `Minimax` — and the canvas updates instantaneously.
+   - Whichever model you select in Codex, Claude Code, Antigravity, WorkBuddy, or Pi is mirrored instantaneously across OpenStoryboards Creative Assistant and **every canvas pixel sub-agent**—even custom or unlisted models.
 4. **Zero-Credit Host-Native Image Priority**
-   - Agents with built-in image generators automatically use their native model first at **0 OSB credits**, saving outputs directly to your local folder and mounting them onto the canvas:
-     - **Codex** → `GPT Image 2.6` (**0 OSB credits**)
-     - **Antigravity** → `Nano Banana` (**0 OSB credits**)
-     - **Trae / Doubao Work** → Native host image model (**0 OSB credits**)
-     - **Pi (User API)** → User-configured API image model (**0 OSB credits**)
-     - **Claude Code / Other** → Seamlessly routes to OpenStoryboards hosted models (standard OSB credits)
-   - Need an OSB-hosted storyboard tool (Character Turnaround, 3×3 Grid, Upscale, Outpaint, Video)? Pick it manually in the canvas dropdown or ask your Agent anytime.
+   - Agents with built-in image generators automatically use their native model series first at **0 OpenStoryboards credits**, saving outputs directly to your local folder and mounting them onto the canvas:
+     - **Codex** → Built-in **Image series** (**0 credits**)
+     - **Antigravity** → Built-in **Nano Banana series** (**0 credits**)
+     - **Doubao Work / Trae** → Built-in **Seedream series** / native image models (**0 credits**)
+     - **Pi (User API)** → User-configured API image models (**0 credits**)
+     - **Claude Code / Other** → Seamlessly routes to OpenStoryboards hosted models (pay as used)
+   - Need an OpenStoryboards hosted storyboard tool (Character Turnaround, 3×3 Grid, Upscale, Outpaint, Video)? Pick it manually in the canvas dropdown or ask your Agent anytime.
 5. **One-Stop Bidirectional Creative Assistant**
    - Chat inside OpenStoryboards' built-in Creative Assistant drawer and your message is delivered straight to your connected Agent's GUI/CLI — no window-switching required.
 
@@ -34,46 +34,34 @@ Most creative AI agents stop at outputting raw text prompts into a chat terminal
 
 ## Quick Start (One Sentence for Your Agent)
 
-Copy and paste this into **Codex**, **Claude Code**, **Antigravity**, **WorkBuddy**, or any other AI coding/creative Agent:
+Copy and paste this single line into **Codex**, **Claude Code**, **Antigravity**, **WorkBuddy**, or any other AI agent:
 
 ```text
-Please install and configure OpenStoryboards CLI (`@openstoryboards/cli`) on this computer:
-1. Run `npm install -g @openstoryboards/cli` (or use `npx @openstoryboards/cli`).
-2. Run `osb skill install --all` to install the official OpenStoryboards Skill and MCP definitions.
-3. Run `osb login` and guide me to click Approve in the browser window.
-4. Initialize a local studio directory and open the live canvas with `osb studio open`.
-Let me know once everything is ready to create.
+Install OpenStoryboards CLI and sign me in: npx @openstoryboards/cli@latest init
 ```
 
-### Or Install Manually in 30 Seconds
+### Or Run Directly in Terminal
 
 ```bash
-# 1. Install globally (requires Node.js 22+)
-npm install -g @openstoryboards/cli
+# 1. Install skills, sync dynamic capabilities, and sign in via browser PKCE
+npx @openstoryboards/cli@latest init
 
-# 2. Authenticate with your OpenStoryboards account (PKCE loopback OAuth)
-osb login
-
-# 3. Install progressive Skills for Codex / Claude Code / Antigravity / WorkBuddy / Cursor
-osb skill install --all
-
-# 4. Initialize a local project and open the live 60fps canvas in your browser
-osb init --title "Neon Rain Episode 1" --host codex
-osb studio open
+# 2. Open the local-first live canvas in your browser
+osb studio
 ```
 
 ---
 
 ## Supported Hosts & Routing Matrix
 
-| Host Agent | Main LLM (Mirrored Live) | Default Image Generation | OSB Credits for Native Images | Bidirectional Creative Assistant |
+| Host Agent | Main LLM (Mirrored Live) | Default Image Generation | Credits for Native Images | Bidirectional Creative Assistant |
 | --- | --- | --- | --- | --- |
-| **Codex** | Live Codex model (e.g. `GPT 6.2 sol`) | Codex `GPT Image 2.6` | **0 credits** | Native CLI bridge + Inbox relay |
-| **Claude Code** | Live Claude model | OSB hosted image models | Standard OSB credits | Native CLI bridge + Inbox relay |
-| **Antigravity** | Live Antigravity model | Antigravity `Nano Banana` | **0 credits** | Inbox relay + Live canvas sync |
-| **WorkBuddy** | Live WorkBuddy model | Host native (if enabled) / OSB | **0 credits** when native | Inbox relay + Live canvas sync |
-| **Trae / Doubao Work** | Live host model | Built-in host image model | **0 credits** | Inbox relay + Live canvas sync |
-| **Pi / Custom API** | User API model (incl. `Minimax`, etc.) | User API image model | **0 credits** | Native CLI bridge + Inbox relay |
+| **Codex** | Live Codex model | Codex Image series | **0 credits** | Native CLI bridge + Inbox relay |
+| **Claude Code** | Live Claude model | OpenStoryboards hosted models | Pay as used | Native CLI bridge + Inbox relay |
+| **Antigravity** | Live Antigravity model | Antigravity Nano Banana series | **0 credits** | Inbox relay + Live canvas sync |
+| **WorkBuddy** | Live WorkBuddy model | Host native (if enabled) / Hosted | **0 credits** when native | Inbox relay + Live canvas sync |
+| **Doubao Work / Trae** | Live host model | Seedream series / Native image | **0 credits** | Inbox relay + Live canvas sync |
+| **Pi / Custom API** | Any user API model verbatim | User API image model | **0 credits** | Native CLI bridge + Inbox relay |
 
 ---
 
@@ -119,7 +107,7 @@ Add this to your Agent's MCP config (`~/.codex/config.toml`, `.mcp.json`, Claude
 | **Studio & Live Canvas** | `osb init` / `osb pull <projectId>` / `osb studio open` | Create local project, pull cloud project to continue locally, launch live bridge & browser canvas |
 | **Scripts & Files** | `osb script list\|read\|write` | CAS-safe read/write of local screenplay & outline files (`scripts/*.md`) |
 | **Canvas & Assets** | `osb canvas state\|apply` / `osb asset mount` | Inspect node graph, apply validated canvas action batches, mount local images/videos onto canvas |
-| **Models & Media** | `osb model list\|current\|set` / `osb media route\|image\|video` | Inspect mirrored host model, resolve 0-credit native vs OSB routing, run cloud media jobs |
+| **Models & Media** | `osb session model\|sync` / `osb image route\|generate` | Inspect mirrored host model, resolve 0-credit native vs hosted routing, run cloud media jobs |
 | **Schema Discovery** | `osb tools list\|describe <name>\|schema` | Runtime JSON-Schema introspection for zero-hallucination Agent tool calls |
 | **Skills & MCP** | `osb skill install --all` / `osb mcp serve` | Install Agent skills (`SKILL.md`) or start stdio MCP server |
 
@@ -130,7 +118,7 @@ Add this to your Agent's MCP config (`~/.codex/config.toml`, `.mcp.json`, Claude
 - **Zero Secrets in Repo**: `@openstoryboards/cli` is a pure, zero-dependency, open-source client SDK speaking exclusively over OpenStoryboards' documented public API (`/api/cli/*`) and local loopback bridge (`127.0.0.1`).
 - **Loopback-Only Local Bridge**: The local bridge binds strictly to `127.0.0.1` and requires a short-lived one-time pairing token (`pair`) exchanged for a session token (`x-osb-bridge-token`) before accepting browser writes.
 - **Scoped Revocable Tokens**: `osb login` uses OAuth 2.1 PKCE (`S256`) and issues prefixed `osb_cli_*` tokens stored with `0600` permissions in `~/.config/openstoryboards/credentials.json`. Revoke anytime via `osb logout` or your OpenStoryboards account settings.
-- **Local File Sovereignty**: Files created in your workspace stay on your computer unless you explicitly run `osb push` or request an OSB cloud model job.
+- **Local File Sovereignty**: Files created in your workspace stay on your computer unless you explicitly run `osb push` or request an OpenStoryboards cloud model job.
 
 ---
 

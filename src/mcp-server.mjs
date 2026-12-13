@@ -58,7 +58,7 @@ export class OsbStdioMcpServer {
           capabilities: { tools: { listChanged: false } },
           serverInfo: { name: "openstoryboards-cli", version: CLI_VERSION },
           instructions:
-            "OpenStoryboards Local-First CLI/MCP. Always save scripts/assets locally in the workspace. When generating images, check osb_media_route first and prefer your own host-native image model (0 OSB credits) unless the user explicitly requested an OSB hosted model."
+            "OpenStoryboards Local-First CLI/MCP. Always save scripts/assets locally in the workspace. When generating images, check osb_media_route first and prefer your own host-native image model (0 credits) unless the user explicitly requested an OpenStoryboards hosted model."
         }
       };
     }
@@ -86,7 +86,7 @@ export class OsbStdioMcpServer {
           this.remoteCapabilityMap.set(toolName, cap.id);
           remoteTools.push({
             name: toolName,
-            description: `[Dynamic OSB Capability] ${cap.description || cap.title || cap.id}`,
+            description: `[OpenStoryboards] ${cap.description || cap.title || cap.id}`,
             inputSchema: cap.inputSchema || { type: "object", properties: {} }
           });
         }

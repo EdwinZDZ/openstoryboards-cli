@@ -17,17 +17,17 @@
    - 运行 `osb studio open` 即可在浏览器打开 `https://openstoryboards.com/project` 并配对本机桥（`127.0.0.1:4789`）：一边实时观看像素小机器人替你搭建画布、连线与出图，一边随时亲自拖拽卡片、改节点、在剧本编辑器中精修对白。
 2. **线上未完项目无缝拉回本机续写**
    - 在网页端做到一半的项目，一条 `osb pull <projectId>` 即可将剧本与画布状态拉回本机，直接交给你的本地 Agent 继续推进。
-3. **自带订阅模型实时镜像（BYO Subscription）**
-   - 用 Codex 选了 `GPT 6.2 sol`？创作助手与画布里的**全部小机器人 SubAgent** 都会实时显示 `GPT 6.2 sol`。
-   - 中途切换模型——哪怕切到 OpenStoryboards 目录外的新模型（如 `Minimax`）——前端与画布都会毫秒级同步原样显示。
+3. **自带订阅模型实时镜像**
+   - 你在 Codex、Claude Code、Antigravity、WorkBuddy 或 Pi 中选择哪款模型，OpenStoryboards 创作助手与画布里的**全部小机器人 SubAgent** 都会实时同步显示。
+   - 中途切换到任意模型（包括 OpenStoryboards 未内置的模型），前端与画布都会毫秒级原样同步。
 4. **宿主自带生图模型 0 积分优先**
-   - 接入具备原生生图能力的 Agent 时，默认优先调用宿主自带生图模型（**不消耗 OpenStoryboards 积分**），出图直接写入本地硬盘并自动挂载到画布：
-     - **Codex** → 优先 `GPT Image 2.6`（**0 积分**）
-     - **Antigravity** → 优先 `Nano Banana`（**0 积分**）
-     - **Trae / 豆包工作** → 优先宿主自带生图模型（**0 积分**）
+   - 接入具备原生生图能力的 Agent 时，默认优先调用宿主自带生图模型系列（**0 积分**），出图直接写入本地硬盘并自动挂载到画布：
+     - **Codex** → 优先自带 **Image 系列模型**（**0 积分**）
+     - **Antigravity** → 优先自带 **Nano Banana 系列模型**（**0 积分**）
+     - **豆包工作 / Trae** → 优先自带 **Seedream 系列** / 内置生图模型（**0 积分**）
      - **Pi（自配 API）** → 优先用户自配图片 API（**0 积分**）
-     - **Claude Code / 其他无原生生图宿主** → 自动路由至 OpenStoryboards 托管模型（正常计费）
-   - 任何时候在画布下拉框手动选择 OSB 托管模型，或明确要求 Agent 指定某款 OSB 模型，都会按需调用 OSB 托管能力并回写本机。
+     - **Claude Code / 其他无原生生图宿主** → 自动路由至 OpenStoryboards 托管模型（按需计费）
+   - 任何时候在画布下拉框手动选择 OpenStoryboards 托管模型，或明确要求 Agent 指定某款托管模型，都会按需调用并回写本机。
 5. **创作助手一站式双向直通**
    - 接入后既可在 Codex / Claude Code / Antigravity / WorkBuddy 窗口操作，也可以直接在 OpenStoryboards 右侧**创作助手**发消息——等同于直接发给该 Agent 的 GUI/CLI，无需来回切窗。
 
@@ -35,46 +35,34 @@
 
 ## 一句话快速开始
 
-把下面这段话直接发给 **Codex**、**Claude Code**、**Antigravity**、**WorkBuddy** 或其他任意 Agent：
+把下面这一句话直接发给 **Codex**、**Claude Code**、**Antigravity**、**WorkBuddy** 或其他任意 Agent：
 
 ```text
-请帮我在这台电脑上配置 OpenStoryboards CLI（@openstoryboards/cli）：
-1. 安装 CLI：`npm install -g @openstoryboards/cli`
-2. 安装官方 Skill 与配置：`osb skill install --all`
-3. 登录账号：执行 `osb login`，我会在弹出的浏览器页面点击允许授权
-4. 初始化本机创作项目并用 `osb studio open` 打开实时活画布
-就绪后告诉我，我们直接开始创作。
+请帮我安装 OpenStoryboards CLI 并完成登录：npx @openstoryboards/cli@latest init
 ```
 
-### 或 30 秒命令行手动安装
+### 或在终端一条命令完成接入
 
 ```bash
-# 1. 全局安装（需 Node.js 22+）
-npm install -g @openstoryboards/cli
+# 1. 自动安装 Skill、同步最新动态能力并完成浏览器 PKCE 登录
+npx @openstoryboards/cli@latest init
 
-# 2. 浏览器 OAuth PKCE 一键授权登录
-osb login
-
-# 3. 安装渐进式 Skill（自动写入 Codex / Claude Code / Antigravity / WorkBuddy / Cursor）
-osb skill install --all
-
-# 4. 初始化本机项目并打开 60fps 浏览器活画布
-osb init --title "雨夜回声 第 1 集" --host codex
-osb studio open
+# 2. 打开本机实时活画布
+osb studio
 ```
 
 ---
 
 ## 宿主能力与计费矩阵
 
-| 接入宿主 | 主模型显示（实时镜像） | 默认生图路由 | 宿主原生生图是否扣 OSB 积分 | 创作助手一站式直通 |
+| 接入宿主 | 主模型显示（实时镜像） | 默认生图路由 | 宿主原生生图是否扣积分 | 创作助手一站式直通 |
 | --- | --- | --- | --- | --- |
-| **Codex** | 实时镜像 Codex 当前模型（如 `GPT 6.2 sol`） | 优先 Codex `GPT Image 2.6` | **0 积分** | 原生 CLI 桥接 + 实时收件箱 |
-| **Claude Code** | 实时镜像 Claude 当前模型 | OpenStoryboards 托管模型 | 正常扣 OSB 积分 | 原生 CLI 桥接 + 实时收件箱 |
-| **Antigravity** | 实时镜像 Antigravity 当前模型 | 优先 Antigravity `Nano Banana` | **0 积分** | 实时收件箱 + 活画布同步 |
-| **WorkBuddy** | 实时镜像 WorkBuddy 当前模型 | 宿主原生优先 / OSB 托管 | 原生 **0 积分** | 实时收件箱 + 活画布同步 |
-| **Trae / 豆包工作** | 实时镜像宿主当前模型 | 优先宿主自带生图模型 | **0 积分** | 实时收件箱 + 活画布同步 |
-| **Pi / 自配 API** | 实时镜像自定义模型（含 `Minimax` 等） | 优先用户自配图片 API | **0 积分** | 原生 CLI 桥接 + 实时收件箱 |
+| **Codex** | 实时镜像 Codex 当前模型 | 优先 Codex 自带 Image 系列模型 | **0 积分** | 原生 CLI 桥接 + 实时收件箱 |
+| **Claude Code** | 实时镜像 Claude 当前模型 | OpenStoryboards 托管模型 | 按需计费 | 原生 CLI 桥接 + 实时收件箱 |
+| **Antigravity** | 实时镜像 Antigravity 当前模型 | 优先 Antigravity 自带 Nano Banana 系列 | **0 积分** | 实时收件箱 + 活画布同步 |
+| **WorkBuddy** | 实时镜像 WorkBuddy 当前模型 | 宿主原生优先 / OpenStoryboards 托管 | 原生 **0 积分** | 实时收件箱 + 活画布同步 |
+| **豆包工作 / Trae** | 实时镜像宿主当前模型 | 优先 Seedream 系列 / 自带生图模型 | **0 积分** | 实时收件箱 + 活画布同步 |
+| **Pi / 自配 API** | 实时镜像任意自定义模型 | 优先用户自配图片 API | **0 积分** | 原生 CLI 桥接 + 实时收件箱 |
 
 ---
 

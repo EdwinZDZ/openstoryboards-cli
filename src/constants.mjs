@@ -1,7 +1,7 @@
 import os from "node:os";
 import path from "node:path";
 
-export const CLI_VERSION = "1.1.0";
+export const CLI_VERSION = "1.1.1";
 export const DEFAULT_ORIGIN = process.env.OSB_ORIGIN || "https://openstoryboards.com";
 export const DEFAULT_BRIDGE_HOST = "127.0.0.1";
 export const DEFAULT_BRIDGE_PORT = Number(process.env.OSB_BRIDGE_PORT || 4789);
@@ -21,14 +21,14 @@ export const EXIT_CODES = Object.freeze({
   BRIDGE_UNAVAILABLE: 10
 });
 
-/* 各宿主 Agent 能力画像：优先使用宿主自带图片模型或用户自定义 API（0 OSB 积分），无内置生图时回退 OSB 托管模型。 */
+/* 各宿主 Agent 能力画像：优先使用宿主自带图片模型系列或用户自定义 API（0 积分），无内置生图时回退 OpenStoryboards 托管模型。 */
 export const HOST_AGENT_PROFILES = Object.freeze({
   codex: Object.freeze({
     id: "codex",
     displayName: "Codex",
     hasNativeImageModel: true,
-    nativeImageModelLabel: "GPT Image 2.6",
-    nativeImageToolHint: "使用 Codex 内置 GPT Image 2.6 生图，落盘本机 assets/ 后登记至画布（0 OSB 积分）",
+    nativeImageModelLabel: "Codex Image Series",
+    nativeImageToolHint: "使用 Codex 自带 Image 系列图片模型生图，落盘本机 assets/ 后登记至画布（0 积分）",
     bridgeMode: "rpc-or-exec",
     supportsDirectChatBridge: true
   }),
@@ -37,7 +37,7 @@ export const HOST_AGENT_PROFILES = Object.freeze({
     displayName: "Claude Code",
     hasNativeImageModel: false,
     nativeImageModelLabel: null,
-    nativeImageToolHint: "Claude Code 无内置图片模型，自动使用 OpenStoryboards 托管图片模型（按 OSB 积分计费）",
+    nativeImageToolHint: "Claude Code 无内置图片模型，自动使用 OpenStoryboards 托管图片模型（按需计费）",
     bridgeMode: "stream-json",
     supportsDirectChatBridge: true
   }),
@@ -45,8 +45,8 @@ export const HOST_AGENT_PROFILES = Object.freeze({
     id: "antigravity",
     displayName: "Antigravity",
     hasNativeImageModel: true,
-    nativeImageModelLabel: "Nano Banana",
-    nativeImageToolHint: "使用 Antigravity 内置 Nano Banana（image-generator）生图，落盘本机 assets/ 后登记至画布（0 OSB 积分）",
+    nativeImageModelLabel: "Nano Banana Series",
+    nativeImageToolHint: "使用 Antigravity 自带 Nano Banana 系列模型生图，落盘本机 assets/ 后登记至画布（0 积分）",
     bridgeMode: "antigravity-or-inbox",
     supportsDirectChatBridge: true
   }),
@@ -64,7 +64,7 @@ export const HOST_AGENT_PROFILES = Object.freeze({
     displayName: "Pi",
     hasNativeImageModel: true,
     nativeImageModelLabel: "Pi Custom API",
-    nativeImageToolHint: "优先使用用户在 Pi 中自行配置的文本与图片模型 API（0 OSB 积分）",
+    nativeImageToolHint: "优先使用用户在 Pi 中自行配置的文本与图片模型 API（0 积分）",
     bridgeMode: "pi-rpc",
     supportsDirectChatBridge: true
   }),
@@ -72,8 +72,8 @@ export const HOST_AGENT_PROFILES = Object.freeze({
     id: "trae",
     displayName: "Trae",
     hasNativeImageModel: true,
-    nativeImageModelLabel: "Trae Built-in Image",
-    nativeImageToolHint: "优先使用 Trae 自带图片模型生图落盘本机（0 OSB 积分）",
+    nativeImageModelLabel: "Trae Image Series",
+    nativeImageToolHint: "优先使用 Trae 自带图片模型生图落盘本机（0 积分）",
     bridgeMode: "inbox-relay",
     supportsDirectChatBridge: true
   }),
@@ -81,8 +81,8 @@ export const HOST_AGENT_PROFILES = Object.freeze({
     id: "doubao",
     displayName: "豆包工作",
     hasNativeImageModel: true,
-    nativeImageModelLabel: "豆包内置生图",
-    nativeImageToolHint: "优先使用豆包工作自带图片模型生图落盘本机（0 OSB 积分）",
+    nativeImageModelLabel: "Seedream Series",
+    nativeImageToolHint: "优先使用豆包工作自带 Seedream 系列图片模型生图落盘本机（0 积分）",
     bridgeMode: "inbox-relay",
     supportsDirectChatBridge: true
   }),

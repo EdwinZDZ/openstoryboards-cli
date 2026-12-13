@@ -189,7 +189,7 @@ export class AgentBridge extends EventEmitter {
     }
     if (userMessage.imageTask) {
       promptLines.push(
-        `[OpenStoryboards Native Image Task: nodeId=${userMessage.nodeId || "new"}, use your built-in image tool (0 OSB credits) unless an OSB hosted model was requested, save result into ${this.workspace.assetsDir}, and register with osb assets register]`
+        `[OpenStoryboards Native Image Task: nodeId=${userMessage.nodeId || "new"}, use your built-in image tool (0 credits) unless an OpenStoryboards hosted model was requested, save result into ${this.workspace.assetsDir}, and register with osb assets register]`
       );
     }
     promptLines.push(userMessage.text);
