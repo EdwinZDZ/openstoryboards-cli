@@ -3,6 +3,7 @@
 > **In one sentence**: Connect your own AI Agent subscription (Codex, Claude Code, Antigravity, WorkBuddy, Pi, Trae, Doubao Work, or any MCP client) to OpenStoryboards with **local-first file ownership, a 60fps live web canvas, zero-credit host-native image priority, and a one-stop bidirectional Creative Assistant**.
 >
 > - Official Landing Page: https://openstoryboards.com/cli
+> - Feishu Illustrated Guide (Chinese): https://my.feishu.cn/docx/LcKudLzjSoLtUexJO9mcLNvunNc
 > - Open-Source CLI Repository: https://github.com/EdwinZDZ/openstoryboards-cli (`npm install -g @openstoryboards/cli`)
 > - Requirements: macOS / Linux / Windows with Node.js 22+
 

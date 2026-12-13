@@ -2,7 +2,7 @@
 
 **让每一个 AI Agent 拥有本机优先的无限分镜画布、实时剧本工作室与多模态制片管线 —— 直接使用你自己的 AI 订阅。**
 
-[English README](./README.md) · [完整使用指南（中文）](./docs/CLI_GUIDE.zh-CN.md) · [Complete Guide (EN)](./docs/CLI_GUIDE.en.md) · [官网体验](https://openstoryboards.com/cli)
+[English README](./README.md) · [飞书完整图文指南](https://my.feishu.cn/docx/LcKudLzjSoLtUexJO9mcLNvunNc) · [完整使用指南（Markdown）](./docs/CLI_GUIDE.zh-CN.md) · [Complete Guide (EN)](./docs/CLI_GUIDE.en.md) · [官网体验](https://openstoryboards.com/cli)
 
 ---
 
@@ -121,6 +121,7 @@ osb studio open
 
 ## 更多文档
 
+- [OpenStoryboards CLI 飞书完整图文使用指南（在线阅读）](https://my.feishu.cn/docx/LcKudLzjSoLtUexJO9mcLNvunNc)
 - [OpenStoryboards CLI 完整使用指南（中文 · 含 6 套实战工作流与 FAQ）](./docs/CLI_GUIDE.zh-CN.md)
 - [Complete CLI & MCP Guide (English)](./docs/CLI_GUIDE.en.md)
 - [官网交互体验页](https://openstoryboards.com/cli)
