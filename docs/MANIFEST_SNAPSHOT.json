@@ -7,6 +7,8 @@
     "github": "https://github.com/EdwinZDZ/openstoryboards-cli",
     "feishuGuide": "https://my.feishu.cn/docx/LcKudLzjSoLtUexJO9mcLNvunNc",
     "feishuDocId": "LcKudLzjSoLtUexJO9mcLNvunNc",
+    "feishuGuideEn": "https://my.feishu.cn/docx/MlsBdyxalovhzwxdeJ1cGEi0nvg",
+    "feishuDocIdEn": "MlsBdyxalovhzwxdeJ1cGEi0nvg",
     "mcpEndpoint": "https://openstoryboards.com/api/mcp",
     "manifestEndpoint": "https://openstoryboards.com/api/cli/manifest"
   },

@@ -2,7 +2,7 @@
 
 **Give every AI Agent a local-first infinite storyboard canvas, live screenplay studio, and multimodal production pipeline — powered by your own AI subscription.**
 
-[中文说明 (README.zh-CN.md)](./README.zh-CN.md) · [Complete CLI Guide (EN)](./docs/CLI_GUIDE.en.md) · [完整使用指南 (中文)](./docs/CLI_GUIDE.zh-CN.md) · [Feishu Live Guide (飞书文档)](https://my.feishu.cn/docx/LcKudLzjSoLtUexJO9mcLNvunNc) · [Website](https://openstoryboards.com/cli)
+[中文说明 (README.zh-CN.md)](./README.zh-CN.md) · [Complete CLI Guide (EN)](./docs/CLI_GUIDE.en.md) · [Feishu Guide (EN)](https://my.feishu.cn/docx/MlsBdyxalovhzwxdeJ1cGEi0nvg) · [飞书指南 (中文)](https://my.feishu.cn/docx/LcKudLzjSoLtUexJO9mcLNvunNc) · [Website](https://openstoryboards.com/cli)
 
 ---
 
@@ -136,8 +136,9 @@ Add this to your Agent's MCP config (`~/.codex/config.toml`, `.mcp.json`, Claude
 
 ## Documentation & Community
 
-- [Complete CLI & MCP User Guide (English)](./docs/CLI_GUIDE.en.md)
-- [OpenStoryboards CLI 完整使用指南（中文）](./docs/CLI_GUIDE.zh-CN.md)
-- [OpenStoryboards CLI Feishu Illustrated Guide (飞书完整图文指南)](https://my.feishu.cn/docx/LcKudLzjSoLtUexJO9mcLNvunNc)
+- [OpenStoryboards CLI Illustrated Guide — English (Feishu/Lark)](https://my.feishu.cn/docx/MlsBdyxalovhzwxdeJ1cGEi0nvg)
+- [OpenStoryboards CLI Illustrated Guide — 中文版 (飞书文档)](https://my.feishu.cn/docx/LcKudLzjSoLtUexJO9mcLNvunNc)
+- [Complete CLI & MCP User Guide (Markdown · EN)](./docs/CLI_GUIDE.en.md)
+- [OpenStoryboards CLI 完整使用指南（Markdown · 中文）](./docs/CLI_GUIDE.zh-CN.md)
 - [Official Landing Page & Interactive Playground](https://openstoryboards.com/cli)
 - License: [MIT](./LICENSE)

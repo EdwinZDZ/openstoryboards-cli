@@ -3,7 +3,8 @@
 > **一句话定位**：用你自己的 AI Agent 订阅（Codex / Claude Code / Antigravity / WorkBuddy / Pi / Trae / 豆包工作等），以 **本机文件优先 + 60fps 浏览器活画布 + 宿主自带生图 0 积分优先 + 创作助手双向直通** 的方式，驱动 OpenStoryboards 的全部剧本、分镜、画布与视频制片能力。
 >
 > - 官方体验页：https://openstoryboards.com/cli
-> - 飞书在线图文版指南：https://my.feishu.cn/docx/LcKudLzjSoLtUexJO9mcLNvunNc
+> - 飞书在线图文指南（简体中文）：https://my.feishu.cn/docx/LcKudLzjSoLtUexJO9mcLNvunNc
+> - 飞书在线图文指南（English）：https://my.feishu.cn/docx/MlsBdyxalovhzwxdeJ1cGEi0nvg
 > - 开源 CLI 仓库：https://github.com/EdwinZDZ/openstoryboards-cli（安装命令：`npm install -g @openstoryboards/cli`）
 > - 适用环境：macOS / Linux / Windows（Node.js 22+）
 
