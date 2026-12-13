@@ -1,0 +1,686 @@
+{
+  "contractVersion": "2026-12-13.2",
+  "latestCliVersion": "1.1.0",
+  "minSupportedVersion": "1.0.0",
+  "urls": {
+    "landing": "https://openstoryboards.com/cli",
+    "github": "https://github.com/EdwinZDZ/openstoryboards-cli",
+    "feishuGuide": "https://my.feishu.cn/docx/LcKudLzjSoLtUexJO9mcLNvunNc",
+    "feishuDocId": "LcKudLzjSoLtUexJO9mcLNvunNc",
+    "mcpEndpoint": "https://openstoryboards.com/api/mcp",
+    "manifestEndpoint": "https://openstoryboards.com/api/cli/manifest"
+  },
+  "canvasActionOps": [
+    "update_node",
+    "create_node",
+    "delete_node",
+    "connect_nodes",
+    "disconnect_nodes",
+    "duplicate_node",
+    "split_grid",
+    "auto_layout",
+    "focus_nodes",
+    "trigger_generate",
+    "design_character_voice",
+    "handoff_agent"
+  ],
+  "canvasNodeKinds": [
+    "image",
+    "video",
+    "text",
+    "audio"
+  ],
+  "models": {
+    "image": [
+      {
+        "id": "osb-nano-banana-3",
+        "name": "Nano Banana 3",
+        "category": "image",
+        "billingSource": "osb_credits",
+        "badge": "new",
+        "resolutions": [
+          "1k",
+          "2k",
+          "4k"
+        ],
+        "upscaleResolutions": [
+          "2k",
+          "4k",
+          "8k"
+        ],
+        "ratios": [
+          "auto",
+          "16:9",
+          "9:16",
+          "1:1",
+          "4:3",
+          "3:4",
+          "3:2",
+          "2:3",
+          "5:4",
+          "4:5",
+          "21:9",
+          "4:1",
+          "1:4",
+          "8:1",
+          "1:8"
+        ],
+        "maxReferences": 14,
+        "estimatedCreditsByResolution": {
+          "1k": 29,
+          "2k": 44,
+          "4k": 99,
+          "8k": 298
+        },
+        "capabilities": {
+          "transparency": true,
+          "layerSplit": true,
+          "upscale": true,
+          "svgLayering": true,
+          "gif": false
+        }
+      },
+      {
+        "id": "osb-gpt-image-2.6",
+        "name": "GPT Image 2.6",
+        "category": "image",
+        "billingSource": "osb_credits",
+        "badge": "new",
+        "resolutions": [
+          "1k"
+        ],
+        "upscaleResolutions": [],
+        "ratios": [
+          "16:9",
+          "9:16",
+          "1:1",
+          "4:3",
+          "3:4",
+          "3:2",
+          "2:3",
+          "21:9"
+        ],
+        "maxReferences": 16,
+        "estimatedCreditsByResolution": {
+          "1k": 35
+        },
+        "capabilities": {
+          "transparency": true,
+          "layerSplit": false,
+          "upscale": false,
+          "svgLayering": false,
+          "gif": true
+        }
+      },
+      {
+        "id": "osb-gpt-image-2.5",
+        "name": "GPT Image 2.5",
+        "category": "image",
+        "billingSource": "osb_credits",
+        "badge": null,
+        "resolutions": [
+          "1k",
+          "2k"
+        ],
+        "upscaleResolutions": [],
+        "ratios": [
+          "16:9",
+          "9:16",
+          "1:1",
+          "4:3",
+          "3:4",
+          "3:2",
+          "2:3",
+          "21:9"
+        ],
+        "maxReferences": 10,
+        "estimatedCreditsByResolution": {
+          "1k": 32,
+          "2k": 64
+        },
+        "capabilities": {
+          "transparency": false,
+          "layerSplit": false,
+          "upscale": false,
+          "svgLayering": false,
+          "gif": false
+        }
+      },
+      {
+        "id": "osb-gpt-image-2",
+        "name": "GPT Image 2.0",
+        "category": "image",
+        "billingSource": "osb_credits",
+        "badge": null,
+        "resolutions": [
+          "1k",
+          "2k"
+        ],
+        "upscaleResolutions": [],
+        "ratios": [
+          "16:9",
+          "9:16",
+          "1:1",
+          "4:3",
+          "3:4",
+          "3:2",
+          "2:3",
+          "21:9"
+        ],
+        "maxReferences": 10,
+        "estimatedCreditsByResolution": {
+          "1k": 28,
+          "2k": 56
+        },
+        "capabilities": {
+          "transparency": false,
+          "layerSplit": false,
+          "upscale": false,
+          "svgLayering": false,
+          "gif": false
+        }
+      },
+      {
+        "id": "osb-nano-banana-2.1",
+        "name": "Nano Banana 2.1",
+        "category": "image",
+        "billingSource": "osb_credits",
+        "badge": null,
+        "resolutions": [
+          "1k",
+          "2k",
+          "4k"
+        ],
+        "upscaleResolutions": [],
+        "ratios": [
+          "auto",
+          "16:9",
+          "9:16",
+          "1:1",
+          "4:3",
+          "3:4",
+          "3:2",
+          "2:3",
+          "5:4",
+          "4:5",
+          "21:9",
+          "4:1",
+          "1:4",
+          "8:1",
+          "1:8"
+        ],
+        "maxReferences": 14,
+        "estimatedCreditsByResolution": {
+          "1k": 24,
+          "2k": 38,
+          "4k": 82
+        },
+        "capabilities": {
+          "transparency": false,
+          "layerSplit": false,
+          "upscale": false,
+          "svgLayering": false,
+          "gif": false
+        }
+      },
+      {
+        "id": "osb-nano-banana-pro",
+        "name": "Nano Banana Pro",
+        "category": "image",
+        "billingSource": "osb_credits",
+        "badge": null,
+        "resolutions": [
+          "1k",
+          "2k",
+          "4k"
+        ],
+        "upscaleResolutions": [],
+        "ratios": [
+          "auto",
+          "16:9",
+          "9:16",
+          "1:1",
+          "4:3",
+          "3:4",
+          "3:2",
+          "2:3",
+          "5:4",
+          "4:5",
+          "21:9",
+          "4:1",
+          "1:4",
+          "8:1",
+          "1:8"
+        ],
+        "maxReferences": 14,
+        "estimatedCreditsByResolution": {
+          "1k": 20,
+          "2k": 32,
+          "4k": 68
+        },
+        "capabilities": {
+          "transparency": false,
+          "layerSplit": false,
+          "upscale": false,
+          "svgLayering": false,
+          "gif": false
+        }
+      },
+      {
+        "id": "osb-seedream-5.5",
+        "name": "Seedream 5.5",
+        "category": "image",
+        "billingSource": "osb_credits",
+        "badge": "new",
+        "resolutions": [
+          "1k",
+          "2k"
+        ],
+        "upscaleResolutions": [],
+        "ratios": [
+          "16:9",
+          "9:16",
+          "1:1",
+          "4:3",
+          "3:4",
+          "3:2",
+          "2:3",
+          "21:9"
+        ],
+        "maxReferences": 10,
+        "estimatedCreditsByResolution": {
+          "1k": 18,
+          "2k": 28
+        },
+        "capabilities": {
+          "transparency": true,
+          "layerSplit": false,
+          "upscale": false,
+          "svgLayering": false,
+          "gif": false
+        }
+      },
+      {
+        "id": "osb-seedream-5.0-pro",
+        "name": "Seedream 5.0 Pro",
+        "category": "image",
+        "billingSource": "osb_credits",
+        "badge": null,
+        "resolutions": [
+          "1k",
+          "2k"
+        ],
+        "upscaleResolutions": [],
+        "ratios": [
+          "16:9",
+          "9:16",
+          "1:1",
+          "4:3",
+          "3:4",
+          "3:2",
+          "2:3",
+          "21:9"
+        ],
+        "maxReferences": 10,
+        "estimatedCreditsByResolution": {
+          "1k": 15,
+          "2k": 24
+        },
+        "capabilities": {
+          "transparency": false,
+          "layerSplit": false,
+          "upscale": false,
+          "svgLayering": false,
+          "gif": false
+        }
+      },
+      {
+        "id": "osb-flux-3",
+        "name": "FLUX 3 Image",
+        "category": "image",
+        "billingSource": "osb_credits",
+        "badge": null,
+        "resolutions": [
+          "1k",
+          "1.5k",
+          "2k",
+          "4k"
+        ],
+        "upscaleResolutions": [],
+        "ratios": [
+          "16:9",
+          "9:16",
+          "1:1",
+          "4:3",
+          "3:4",
+          "3:2",
+          "2:3",
+          "21:9"
+        ],
+        "maxReferences": 10,
+        "estimatedCreditsByResolution": {
+          "1k": 45,
+          "1.5k": 45,
+          "2k": 60,
+          "4k": 68
+        },
+        "capabilities": {
+          "transparency": false,
+          "layerSplit": false,
+          "upscale": false,
+          "svgLayering": false,
+          "gif": false
+        }
+      },
+      {
+        "id": "osb-qwen-image-3-pro",
+        "name": "Qwen Image 3.0 Pro",
+        "category": "image",
+        "billingSource": "osb_credits",
+        "badge": null,
+        "resolutions": [
+          "1k",
+          "2k"
+        ],
+        "upscaleResolutions": [],
+        "ratios": [
+          "auto",
+          "16:9",
+          "9:16",
+          "1:1",
+          "4:3",
+          "3:4",
+          "3:2",
+          "2:3",
+          "5:4",
+          "4:5",
+          "21:9",
+          "4:1",
+          "1:4",
+          "8:1",
+          "1:8"
+        ],
+        "maxReferences": 3,
+        "estimatedCreditsByResolution": {
+          "1k": 18,
+          "2k": 30
+        },
+        "capabilities": {
+          "transparency": false,
+          "layerSplit": false,
+          "upscale": false,
+          "svgLayering": false,
+          "gif": false
+        }
+      }
+    ],
+    "video": [
+      {
+        "id": "osb-MiniMax-H3",
+        "name": "MiniMax H3",
+        "category": "video",
+        "billingSource": "osb_credits",
+        "resolutions": [
+          "768p",
+          "2k"
+        ],
+        "ratios": [
+          "16:9",
+          "9:16",
+          "1:1",
+          "4:3",
+          "3:4",
+          "21:9"
+        ],
+        "minSeconds": 4,
+        "maxSeconds": 15,
+        "estimatedCreditsSample": 750
+      }
+    ],
+    "audio": [
+      {
+        "id": "osb-seed-audio-1.0",
+        "name": "Seed Audio 1.0",
+        "category": "audio",
+        "billingSource": "osb_credits",
+        "kind": "speech",
+        "estimatedCreditsSample": 30
+      },
+      {
+        "id": "osb-suno_music",
+        "name": "Suno Music",
+        "category": "audio",
+        "billingSource": "osb_credits",
+        "kind": "speech",
+        "estimatedCreditsSample": 160
+      }
+    ],
+    "fixedTools": [
+      {
+        "id": "panorama",
+        "category": "image_tool",
+        "billingSource": "osb_credits",
+        "estimatedCredits": 35
+      },
+      {
+        "id": "creative-fission",
+        "category": "image_tool",
+        "billingSource": "osb_credits",
+        "estimatedCredits": 35
+      },
+      {
+        "id": "cutout",
+        "category": "image_tool",
+        "billingSource": "osb_credits",
+        "estimatedCredits": 30
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "projects.list",
+      "domain": "projects",
+      "title": "列出云端项目",
+      "titleEn": "List Cloud Projects",
+      "description": "查看当前登录账号下的 OpenStoryboards 项目列表，用于发现并拉回云端未完项目继续本地创作。",
+      "descriptionEn": "List projects under your account to inspect or pull cloud projects onto local disk.",
+      "method": "GET",
+      "endpoint": "/api/cli/projects",
+      "consumesOsbCredits": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "archived"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "projects.bundle",
+      "domain": "projects",
+      "title": "拉取云端项目快照包",
+      "titleEn": "Pull Cloud Project Bundle",
+      "description": "读取云端项目元数据、剧本文件与画布状态，支持线上做到一半的项目无缝拉回本机继续。",
+      "descriptionEn": "Fetch project metadata, scripts, and canvas snapshot to continue an online project locally.",
+      "method": "GET",
+      "endpoint": "/api/cli/projects/:id/bundle",
+      "consumesOsbCredits": false,
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "projectId"
+        ],
+        "properties": {
+          "projectId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "id": "models.catalog",
+      "domain": "models",
+      "title": "查询公开模型与特种工具目录",
+      "titleEn": "List Public Model & Tool Catalog",
+      "description": "实时获取 OpenStoryboards 当前开放的图片、视频、音频模型及固定画布工具公开规格与预估积分。",
+      "descriptionEn": "Retrieve current public image, video, audio models and fixed canvas tools with public credit quotes.",
+      "method": "GET",
+      "endpoint": "/api/cli/models",
+      "consumesOsbCredits": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "id": "canvas.apply",
+      "domain": "canvas",
+      "title": "提交经校验的画布动作批",
+      "titleEn": "Apply Validated Canvas Actions",
+      "description": "按统一画布动作协议批量执行建卡、改提示词、连线、排版、聚焦与触发生成。",
+      "descriptionEn": "Apply a validated batch of storyboard canvas actions including node creation, wiring, layout, and generation.",
+      "method": "POST",
+      "endpoint": "/api/cli/projects/:id/canvas/actions",
+      "consumesOsbCredits": false,
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "projectId",
+          "actions"
+        ],
+        "properties": {
+          "projectId": {
+            "type": "string"
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "summary": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "id": "media.image",
+      "domain": "media",
+      "title": "调用 OpenStoryboards 托管生图",
+      "titleEn": "Generate Image (OSB Hosted)",
+      "description": "按需调用 OpenStoryboards 托管图片模型或固定画布工具（如角色四视图、九宫格、扩图）；宿主具备 0 积分原生生图时仅在用户明确指定时调用。",
+      "descriptionEn": "Invoke OSB hosted image generation or specialized studio tools when explicitly requested or when host lacks native image generation.",
+      "method": "POST",
+      "endpoint": "/api/cli/media/image",
+      "consumesOsbCredits": true,
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "projectId",
+          "prompt"
+        ],
+        "properties": {
+          "projectId": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "aspectRatio": {
+            "type": "string"
+          },
+          "resolution": {
+            "type": "string"
+          },
+          "count": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "id": "media.video",
+      "domain": "media",
+      "title": "调用 OpenStoryboards 托管生视频",
+      "titleEn": "Generate Video (OSB Hosted)",
+      "description": "基于分镜提示词与参考图生成视频镜头并返回可下载到本地硬盘的媒体资产。",
+      "descriptionEn": "Generate video clips from storyboard prompts and reference frames, ready to download onto local disk.",
+      "method": "POST",
+      "endpoint": "/api/cli/media/video",
+      "consumesOsbCredits": true,
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "projectId",
+          "prompt"
+        ],
+        "properties": {
+          "projectId": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "aspectRatio": {
+            "type": "string"
+          },
+          "resolution": {
+            "type": "string"
+          },
+          "seconds": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "id": "media.audio",
+      "domain": "media",
+      "title": "调用 OpenStoryboards 配音与音频生成",
+      "titleEn": "Generate Voice & Audio (OSB Hosted)",
+      "description": "为角色对白或场景氛围生成高质量音频资产并挂载画布。",
+      "descriptionEn": "Generate character voice or ambient audio assets and attach them to the canvas.",
+      "method": "POST",
+      "endpoint": "/api/cli/media/audio",
+      "consumesOsbCredits": true,
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "projectId",
+          "prompt"
+        ],
+        "properties": {
+          "projectId": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-13",
+      "summaryZh": "新增服务端动态能力清单（/api/cli/manifest）、`osb invoke` 零发版远端能力直调、`osb update` / `osb skill update` 版本与技能自动同步，以及三端文档（官网 `/cli`、GitHub 开源仓库、飞书使用指南）联动防漂移发布机制。",
+      "summaryEn": "Added server-driven dynamic capability manifest (/api/cli/manifest), zero-upgrade `osb invoke` & MCP dynamic remote tool discovery, `osb update` / `osb skill update`, and unified tri-surface doc sync across /cli, GitHub, and Feishu Guide."
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-13",
+      "summaryZh": "首发零依赖开源 CLI（`@openstoryboards/cli`）、本机优先 60fps 活画布守护桥（`127.0.0.1:4789`）、云端未完项目拉回续写（`osb pull`）、自带订阅模型实时镜像、宿主自带生图 0 积分优先路由、创作助手一站式双向直通与 stdio / Streamable HTTP MCP。",
+      "summaryEn": "Initial release of zero-dependency `@openstoryboards/cli`, 127.0.0.1:4789 live canvas bridge, cloud continuation (`osb pull`), live BYO host model mirroring, 0-credit native image priority, bidirectional Creative Assistant, and stdio / Streamable HTTP MCP."
+    }
+  ]
+}

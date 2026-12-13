@@ -91,3 +91,23 @@ Chain your own writing, cinematography, and QA skills with the official `opensto
 - **Why does native image generation cost 0 OSB credits?** Because Codex (`GPT Image 2.6`), Antigravity (`Nano Banana`), Trae/Doubao, and Pi user APIs generate images via your own subscription/API and mount the resulting local file onto the canvas without calling OSB cloud image endpoints.
 - **What happens when I switch models mid-session (e.g. to `Minimax`)?** The local bridge immediately broadcasts `host.model_changed` over WebSocket, updating both the Creative Assistant header and every pixel sub-agent on the canvas verbatim.
 - **How do I revoke access?** Run `osb logout` locally or revoke any `osb_cli_*` token in your OpenStoryboards Account Settings.
+
+<!-- osb:dynamic-sync:start -->
+### Synced Contract Snapshot (`v1.1.0` · Contract `2026-12-13.2`)
+
+- **Dynamic Manifest**: `https://openstoryboards.com/api/cli/manifest` (auto-discovered by `osb update`, `osb skill update`, and `osb mcp serve`)
+- **Supported Canvas Action Ops**: `update_node`, `create_node`, `delete_node`, `connect_nodes`, `disconnect_nodes`, `duplicate_node`, `split_grid`, `auto_layout`, `focus_nodes`, `trigger_generate`, `design_character_voice`, `handoff_agent`
+
+#### Dynamic Server Capabilities (`osb invoke <id>` / MCP `osb_remote_*`)
+- `projects.list` (0 OSB credits): List projects under your account to inspect or pull cloud projects onto local disk.
+- `projects.bundle` (0 OSB credits): Fetch project metadata, scripts, and canvas snapshot to continue an online project locally.
+- `models.catalog` (0 OSB credits): Retrieve current public image, video, audio models and fixed canvas tools with public credit quotes.
+- `canvas.apply` (0 OSB credits): Apply a validated batch of storyboard canvas actions including node creation, wiring, layout, and generation.
+- `media.image` (OSB credits): Invoke OSB hosted image generation or specialized studio tools when explicitly requested or when host lacks native image generation.
+- `media.video` (OSB credits): Generate video clips from storyboard prompts and reference frames, ready to download onto local disk.
+- `media.audio` (OSB credits): Generate character voice or ambient audio assets and attach them to the canvas.
+
+#### Release Changelog
+- **v1.1.0** (2026-12-13): Added server-driven dynamic capability manifest (/api/cli/manifest), zero-upgrade `osb invoke` & MCP dynamic remote tool discovery, `osb update` / `osb skill update`, and unified tri-surface doc sync across /cli, GitHub, and Feishu Guide.
+- **v1.0.0** (2026-12-13): Initial release of zero-dependency `@openstoryboards/cli`, 127.0.0.1:4789 live canvas bridge, cloud continuation (`osb pull`), live BYO host model mirroring, 0-credit native image priority, bidirectional Creative Assistant, and stdio / Streamable HTTP MCP.
+<!-- osb:dynamic-sync:end -->

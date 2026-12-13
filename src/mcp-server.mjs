@@ -8,16 +8,20 @@ import { HostModelWatcher } from "./host-model-watcher.mjs";
 import { resolveImageRouting } from "./media-router.mjs";
 import { PUBLIC_TOOL_CATALOG } from "./schema-discovery.mjs";
 import { OsbApiClient } from "./api-client.mjs";
+import { fetchRemoteManifest, remoteToolNameForCapability } from "./manifest-sync.mjs";
 
 const MCP_PROTOCOL_VERSION = "2025-06-18";
 
 export class OsbStdioMcpServer {
-  constructor({ workspaceDir = process.cwd(), hostAgent = detectHostFromEnvironment(), bridgeUrl = null, bridgeToken = null, configDir = undefined } = {}) {
+  constructor({ workspaceDir = process.cwd(), hostAgent = detectHostFromEnvironment(), bridgeUrl = null, bridgeToken = null, configDir = undefined, origin = undefined } = {}) {
     this.workspace = new LocalWorkspace(workspaceDir);
     this.hostWatcher = new HostModelWatcher({ hostAgent, configDir });
     this.bridgeUrl = bridgeUrl || process.env.OSB_BRIDGE_URL || null;
     this.bridgeToken = bridgeToken || process.env.OSB_BRIDGE_TOKEN || null;
-    this.apiClient = new OsbApiClient({ configDir });
+    this.configDir = configDir;
+    this.origin = origin;
+    this.apiClient = new OsbApiClient({ ...(origin ? { origin } : {}), configDir });
+    this.remoteCapabilityMap = new Map();
   }
 
   async #forwardBridge(apiPath, method = "POST", body = undefined) {
@@ -64,15 +68,34 @@ export class OsbStdioMcpServer {
     }
 
     if (method === "tools/list") {
+      const localTools = PUBLIC_TOOL_CATALOG.map((item) => ({
+        name: item.name,
+        description: item.summary,
+        inputSchema: item.inputSchema
+      }));
+      const { manifest } = await fetchRemoteManifest({
+        ...(this.origin ? { origin: this.origin } : {}),
+        ...(this.configDir ? { configDir: this.configDir } : {})
+      });
+      this.remoteCapabilityMap.clear();
+      const remoteTools = [];
+      if (Array.isArray(manifest?.capabilities)) {
+        for (const cap of manifest.capabilities) {
+          if (!cap?.id) continue;
+          const toolName = remoteToolNameForCapability(cap.id);
+          this.remoteCapabilityMap.set(toolName, cap.id);
+          remoteTools.push({
+            name: toolName,
+            description: `[Dynamic OSB Capability] ${cap.description || cap.title || cap.id}`,
+            inputSchema: cap.inputSchema || { type: "object", properties: {} }
+          });
+        }
+      }
       return {
         jsonrpc: "2.0",
         id,
         result: {
-          tools: PUBLIC_TOOL_CATALOG.map((item) => ({
-            name: item.name,
-            description: item.summary,
-            inputSchema: item.inputSchema
-          }))
+          tools: [...localTools, ...remoteTools]
         }
       };
     }
@@ -197,6 +220,14 @@ export class OsbStdioMcpServer {
     if (name === "osb_bridge_reply") {
       const res = await this.#forwardBridge("/local/chat/reply", "POST", args);
       return res?.data || { delivered: false };
+    }
+
+    if (this.remoteCapabilityMap.has(name) || name.startsWith("osb_remote_")) {
+      const capability = this.remoteCapabilityMap.get(name) || name.slice("osb_remote_".length).replace(/_/g, ".");
+      return await this.apiClient.request("/api/cli/capabilities/invoke", {
+        method: "POST",
+        body: { capability, input: args }
+      });
     }
 
     throw new Error(`未知工具：${name}`);

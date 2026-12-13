@@ -190,3 +190,23 @@ osb logout
 - 首发自带订阅模型实时镜像（支持任意自定义模型原样透传）与宿主自带生图 0 积分路由引擎（Codex `GPT Image 2.6` / Antigravity `Nano Banana` / Trae & 豆包 / Pi 自配 API）。
 - 首发双向创作助手桥接，支持在浏览器 OSB 创作助手内一站式驱动本地 Agent。
 - 首发 `osb mcp serve`（stdio MCP）与云端 `/api/mcp`（Streamable HTTP MCP），并内置渐进式 `SKILL.md` 及 Codex / Claude / Cursor Plugin 清单。
+
+<!-- osb:dynamic-sync:start -->
+### 实时同步契约快照（`v1.1.0` · 契约 `2026-12-13.2`）
+
+- **服务端动态能力清单**：`https://openstoryboards.com/api/cli/manifest`（执行 `osb update`、`osb skill update` 或启动 `osb mcp serve` 自动拉取，新增能力无需升级 CLI 即可调用）
+- **当前开放画布动作原语**：`update_node`、`create_node`、`delete_node`、`connect_nodes`、`disconnect_nodes`、`duplicate_node`、`split_grid`、`auto_layout`、`focus_nodes`、`trigger_generate`、`design_character_voice`、`handoff_agent`
+
+#### 动态可调用服务端能力（`osb invoke <id>` / MCP `osb_remote_*`）
+- `projects.list`（0 OSB 积分）：查看当前登录账号下的 OpenStoryboards 项目列表，用于发现并拉回云端未完项目继续本地创作。
+- `projects.bundle`（0 OSB 积分）：读取云端项目元数据、剧本文件与画布状态，支持线上做到一半的项目无缝拉回本机继续。
+- `models.catalog`（0 OSB 积分）：实时获取 OpenStoryboards 当前开放的图片、视频、音频模型及固定画布工具公开规格与预估积分。
+- `canvas.apply`（0 OSB 积分）：按统一画布动作协议批量执行建卡、改提示词、连线、排版、聚焦与触发生成。
+- `media.image`（按需消耗 OSB 积分）：按需调用 OpenStoryboards 托管图片模型或固定画布工具（如角色四视图、九宫格、扩图）；宿主具备 0 积分原生生图时仅在用户明确指定时调用。
+- `media.video`（按需消耗 OSB 积分）：基于分镜提示词与参考图生成视频镜头并返回可下载到本地硬盘的媒体资产。
+- `media.audio`（按需消耗 OSB 积分）：为角色对白或场景氛围生成高质量音频资产并挂载画布。
+
+#### 版本更新日志
+- **v1.1.0**（2026-12-13）：新增服务端动态能力清单（/api/cli/manifest）、`osb invoke` 零发版远端能力直调、`osb update` / `osb skill update` 版本与技能自动同步，以及三端文档（官网 `/cli`、GitHub 开源仓库、飞书使用指南）联动防漂移发布机制。
+- **v1.0.0**（2026-12-13）：首发零依赖开源 CLI（`@openstoryboards/cli`）、本机优先 60fps 活画布守护桥（`127.0.0.1:4789`）、云端未完项目拉回续写（`osb pull`）、自带订阅模型实时镜像、宿主自带生图 0 积分优先路由、创作助手一站式双向直通与 stdio / Streamable HTTP MCP。
+<!-- osb:dynamic-sync:end -->

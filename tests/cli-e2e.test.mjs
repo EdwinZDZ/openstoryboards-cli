@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import http from "node:http";
 import fsp from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -10,6 +11,8 @@ import { LocalBridgeDaemon } from "../src/local-bridge-daemon.mjs";
 import { OsbStdioMcpServer } from "../src/mcp-server.mjs";
 import { listToolCatalog, describeTool } from "../src/schema-discovery.mjs";
 import { installBundledSkills } from "../src/skill-installer.mjs";
+import { checkCliUpdate, syncDynamicSkillAppendix } from "../src/manifest-sync.mjs";
+import { writeCredentials } from "../src/credentials.mjs";
 
 async function makeTempDir(prefix = "osb-cli-test-") {
   return await fsp.mkdtemp(path.join(os.tmpdir(), prefix));
@@ -247,5 +250,78 @@ test("LocalBridgeDaemon HTTP + 配对令牌 + 双向创作助手收件箱 + MCP 
     assert.equal(installed.installed.length, 3);
   } finally {
     await daemon.stop();
+  }
+});
+
+test("服务端动态能力清单（/api/cli/manifest）自动发现、MCP 远端透传与 Skill 增量同步", async () => {
+  const dir = await makeTempDir("osb-dyn-ws-");
+  const cfg = await makeTempDir("osb-dyn-cfg-");
+  const fakeHome = await makeTempDir("osb-dyn-home-");
+  await writeCredentials({ accessToken: "osb_cli_test_token", origin: "http://127.0.0.1" }, cfg);
+
+  const server = http.createServer(async (req, res) => {
+    const u = new URL(req.url || "/", "http://127.0.0.1");
+    if (u.pathname === "/api/cli/manifest" && req.method === "GET") {
+      res.writeHead(200, { "Content-Type": "application/json" });
+      res.end(
+        JSON.stringify({
+          ok: true,
+          contractVersion: "2026-12-13.2",
+          latestCliVersion: "1.9.0",
+          minSupportedVersion: "1.0.0",
+          capabilities: [
+            {
+              id: "storyboard.voice_sync",
+              title: "台词自动对口型配音",
+              description: "新增动态服务端能力（无需升级 CLI 即可调用）",
+              inputSchema: { type: "object", properties: { projectId: { type: "string" } } }
+            }
+          ],
+          skillAppendixMarkdown: "# 动态能力清单\n\n- `storyboard.voice_sync`：新上线能力"
+        })
+      );
+      return;
+    }
+    if (u.pathname === "/api/cli/capabilities/invoke" && req.method === "POST") {
+      const chunks = [];
+      for await (const c of req) chunks.push(c);
+      const body = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+      res.writeHead(200, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({ ok: true, capability: body.capability, echoedProjectId: body.input?.projectId || null }));
+      return;
+    }
+    res.writeHead(404);
+    res.end();
+  });
+
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const addr = server.address();
+  const origin = `http://127.0.0.1:${addr.port}`;
+  try {
+    const updateInfo = await checkCliUpdate({ origin, configDir: cfg, force: true });
+    assert.equal(updateInfo.updateAvailable, true);
+    assert.equal(updateInfo.latestVersion, "1.9.0");
+    assert.equal(updateInfo.capabilitiesCount, 1);
+
+    await installBundledSkills({ host: "all", homeDir: fakeHome });
+    const synced = await syncDynamicSkillAppendix({ manifest: updateInfo.manifest, host: "all", homeDir: fakeHome });
+    assert.equal(synced.updated.length, 3);
+    const dynamicDoc = await fsp.readFile(synced.updated[0], "utf8");
+    assert.match(dynamicDoc, /storyboard\.voice_sync/);
+
+    const mcp = new OsbStdioMcpServer({ workspaceDir: dir, hostAgent: "codex", configDir: cfg, origin });
+    const toolsList = await mcp.handleMessage({ jsonrpc: "2.0", id: 10, method: "tools/list" });
+    assert.ok(toolsList.result.tools.some((t) => t.name === "osb_remote_storyboard_voice_sync"));
+
+    const callRes = await mcp.handleMessage({
+      jsonrpc: "2.0",
+      id: 11,
+      method: "tools/call",
+      params: { name: "osb_remote_storyboard_voice_sync", arguments: { projectId: "prj_live_1" } }
+    });
+    assert.equal(callRes.result.isError, false);
+    assert.equal(callRes.result.structuredContent.echoedProjectId, "prj_live_1");
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
   }
 });

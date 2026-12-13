@@ -1,6 +1,6 @@
 {
   "name": "@openstoryboards/cli",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "OpenStoryboards CLI, local-first live canvas bridge, MCP server, and progressive Agent skills for Codex, Claude Code, Antigravity, WorkBuddy, Pi, and more.",
   "type": "module",
   "license": "MIT",

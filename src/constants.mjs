@@ -1,7 +1,7 @@
 import os from "node:os";
 import path from "node:path";
 
-export const CLI_VERSION = "1.0.0";
+export const CLI_VERSION = "1.1.0";
 export const DEFAULT_ORIGIN = process.env.OSB_ORIGIN || "https://openstoryboards.com";
 export const DEFAULT_BRIDGE_HOST = "127.0.0.1";
 export const DEFAULT_BRIDGE_PORT = Number(process.env.OSB_BRIDGE_PORT || 4789);

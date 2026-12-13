@@ -10,6 +10,7 @@ import { LocalBridgeDaemon } from "./local-bridge-daemon.mjs";
 import { OsbStdioMcpServer } from "./mcp-server.mjs";
 import { describeTool, fullToolSchema, listToolCatalog } from "./schema-discovery.mjs";
 import { bundledSkillDir, installBundledSkills } from "./skill-installer.mjs";
+import { checkCliUpdate, fetchRemoteManifest, syncDynamicSkillAppendix } from "./manifest-sync.mjs";
 
 function parseArgs(argv) {
   const positionals = [];
@@ -152,20 +153,95 @@ export async function runCli(argv = process.argv.slice(2)) {
         return EXIT_CODES.OK;
       }
       if (sub === "install") {
-        const installed = await installBundledSkills({ host: String(flags.host || "all") });
-        printOut(installed, { json });
+        const installed = await installBundledSkills({ host: String(flags.host || flags.target || "all") });
+        const { manifest } = await fetchRemoteManifest({ origin, force: false });
+        const synced = manifest
+          ? await syncDynamicSkillAppendix({ manifest, host: String(flags.host || flags.target || "all") })
+          : { updated: [], skipped: true };
+        printOut({ ...installed, dynamicCapabilitiesSynced: synced.updated }, { json });
         return EXIT_CODES.OK;
       }
-      throw new OsbApiError("用法：osb skill path | osb skill install [--host all|codex|claude-code]", {
+      if (sub === "update") {
+        const targetHost = String(flags.host || flags.target || "all");
+        const installed = await installBundledSkills({ host: targetHost });
+        const updateInfo = await checkCliUpdate({ origin, force: true });
+        const synced = updateInfo.manifest
+          ? await syncDynamicSkillAppendix({ manifest: updateInfo.manifest, host: targetHost })
+          : { updated: [], skipped: true };
+        printOut(
+          {
+            installed: installed.installed,
+            contractVersion: updateInfo.contractVersion,
+            dynamicCapabilitiesSynced: synced.updated,
+            updateAvailable: updateInfo.updateAvailable,
+            latestVersion: updateInfo.latestVersion
+          },
+          { json }
+        );
+        return EXIT_CODES.OK;
+      }
+      throw new OsbApiError("用法：osb skill path | osb skill install [--host all|codex|claude-code] | osb skill update", {
         code: "USAGE_ERROR",
         kind: "usage",
         exitCode: EXIT_CODES.USAGE_ERROR
       });
     }
 
+    if (cmd === "update") {
+      const updateInfo = await checkCliUpdate({ origin, force: true });
+      const synced = updateInfo.manifest
+        ? await syncDynamicSkillAppendix({ manifest: updateInfo.manifest, host: String(flags.host || "all") })
+        : { updated: [], skipped: true };
+      printOut(
+        {
+          currentVersion: updateInfo.currentVersion,
+          latestVersion: updateInfo.latestVersion,
+          minSupportedVersion: updateInfo.minSupportedVersion,
+          contractVersion: updateInfo.contractVersion,
+          updateAvailable: updateInfo.updateAvailable,
+          requiredUpgrade: updateInfo.requiredUpgrade,
+          upgradeCommand: updateInfo.upgradeCommand,
+          capabilitiesCount: updateInfo.capabilitiesCount,
+          dynamicSkillsSynced: synced.updated
+        },
+        { json }
+      );
+      return EXIT_CODES.OK;
+    }
+
+    if (cmd === "invoke") {
+      const capability = positionals[1] || String(flags.capability || "");
+      if (!capability) {
+        throw new OsbApiError("用法：osb invoke <capabilityId> [--input '{...}']", {
+          code: "USAGE_ERROR",
+          kind: "usage",
+          exitCode: EXIT_CODES.USAGE_ERROR
+        });
+      }
+      let input = {};
+      if (typeof flags.input === "string") {
+        input = JSON.parse(flags.input);
+      } else if (typeof flags.payload === "string") {
+        input = JSON.parse(flags.payload);
+      }
+      const client = new OsbApiClient({ origin });
+      const data = await client.request("/api/cli/capabilities/invoke", {
+        method: "POST",
+        body: { capability, input }
+      });
+      printOut(data, { json });
+      return EXIT_CODES.OK;
+    }
+
     if (cmd === "tools") {
       if (sub === "list" || !sub) {
-        printOut(listToolCatalog(flags.category ? String(flags.category) : null), { json });
+        const local = listToolCatalog(flags.category ? String(flags.category) : null);
+        if (flags.remote) {
+          const { manifest, source } = await fetchRemoteManifest({ origin, force: true });
+          printOut({ local, remote: manifest?.capabilities || [], contractVersion: manifest?.contractVersion || null, source }, { json });
+          return EXIT_CODES.OK;
+        }
+        printOut(local, { json });
         return EXIT_CODES.OK;
       }
       if (sub === "describe") {
