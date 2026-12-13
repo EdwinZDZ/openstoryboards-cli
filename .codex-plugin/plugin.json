@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "openstoryboards",
+  "version": "1.0.0",
+  "description": "Local-first AI filmmaking studio CLI, live browser canvas bridge, BYO subscription model mirroring, and zero-credit host-native image routing for OpenStoryboards.",
+  "author": {
+    "name": "OpenStoryboards",
+    "url": "https://openstoryboards.com"
+  },
+  "homepage": "https://openstoryboards.com/cli",
+  "repository": "https://github.com/openstoryboards/openstoryboards-cli",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "OpenStoryboards",
+    "shortDescription": "Local-first AI screenplay, asset graph, infinite canvas, and multi-episode storyboard studio.",
+    "longDescription": "Connect Codex, Claude Code, Antigravity, WorkBuddy, Pi, and other AI agents to OpenStoryboards. Keep all scripts, storyboards, and visual assets on your own computer while watching your agent build on the live Web canvas, mirroring your subscription model in real time, preferring zero-credit host-native image generation, and chatting directly inside OpenStoryboards Creative Assistant.",
+    "developerName": "OpenStoryboards",
+    "category": "Creativity",
+    "capabilities": ["Read", "Write", "Interactive"],
+    "brandColor": "#10A37F",
+    "websiteURL": "https://openstoryboards.com/cli",
+    "defaultPrompt": [
+      "初始化一个本地 OpenStoryboards 项目并打开实时画布，帮我写第一集短剧剧本与人物设定",
+      "把我线上进行到一半的 OpenStoryboards 项目拉到本地续写，并保持角色视觉一致",
+      "用我当前 Agent 自带的图片模型（0 积分）为第一集生成角色与场景设定图并挂载到画布"
+    ]
+  },
+  "mcpServers": {
+    "openstoryboards": {
+      "command": "osb",
+      "args": ["mcp", "serve"]
+    }
+  },
+  "requires_local_executor": true
+}

@@ -1,0 +1,13 @@
+{
+  "name": "openstoryboards",
+  "version": "1.0.0",
+  "description": "OpenStoryboards CLI, local-first live canvas bridge, and progressive filmmaking skills for Claude Code.",
+  "homepage": "https://openstoryboards.com/cli",
+  "skills": "./skills/",
+  "mcpServers": {
+    "openstoryboards": {
+      "command": "osb",
+      "args": ["mcp", "serve"]
+    }
+  }
+}

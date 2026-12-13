@@ -1,0 +1,48 @@
+{
+  "name": "@openstoryboards/cli",
+  "version": "1.0.0",
+  "description": "OpenStoryboards CLI, local-first live canvas bridge, MCP server, and progressive Agent skills for Codex, Claude Code, Antigravity, WorkBuddy, Pi, and more.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "openstoryboards",
+    "storyboard",
+    "ai-filmmaking",
+    "cli",
+    "mcp",
+    "agent-skills",
+    "codex",
+    "claude-code",
+    "antigravity",
+    "workbuddy",
+    "local-first",
+    "infinite-canvas"
+  ],
+  "bin": {
+    "osb": "./bin/osb.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "skills/",
+    ".codex-plugin/",
+    ".claude-plugin/",
+    ".cursor-plugin/",
+    "docs/",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:security": "node --test tests/anti-leak.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/EdwinZDZ/openstoryboards-cli.git"
+  },
+  "homepage": "https://openstoryboards.com/cli"
+}
